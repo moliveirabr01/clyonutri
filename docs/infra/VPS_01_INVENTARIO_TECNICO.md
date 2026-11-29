@@ -146,9 +146,9 @@ Orçamento de RAM sugerido na KVM 1 (a validar em carga): MySQL ~1 GB (`innodb_b
 | Portas em escuta | 22, 80, 443 (públicas); 25 e 53 (somente loopback). 3306 e 6379 fechadas externamente |
 | Proxy | Traefik já responde em 80/443 (certificado padrão, 404 sem rota; HTTP redireciona para HTTPS) |
 | Firewall | `ufw` ativo |
-| Docker | instalado, mas o usuário `clyo` não tem acesso ao socket (`docker ps` negado); containers não inventariados |
+| Docker | um único container: `traefik-traefik-1` (`traefik:latest`, up 3 dias); projeto Compose `traefik` em `/docker/traefik/docker-compose.yml`; redes padrão (bridge, host, none); volumes `traefik-letsencrypt` e `traefik_traefik-letsencrypt` |
 
-Pendências: lista de containers e redes do Traefik (exige acesso ao Docker ou sudo), regras do `ufw` e criação de swap. A decisão entre manter o Traefik ou usar Nginx fica para o NI2-1033.
+Pendências: regras do `ufw` (exige sudo) e criação de swap. A decisão entre manter o Traefik ou usar Nginx fica para o NI2-1033.
 
 ## 11. Riscos
 
