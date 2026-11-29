@@ -134,6 +134,22 @@ Baseline de latência: `scripts/infra/baseline_latency.sh https://<host> [n]` (2
 
 Orçamento de RAM sugerido na KVM 1 (a validar em carga): MySQL ~1 GB (`innodb_buffer_pool_size` 768M), PHP-FPM 4–6 workers × ~80 MB, Nginx e SO ~300 MB, margem para cron e dompdf. Adicionar swap de 1–2 GB.
 
+### 10.1 Estado atual da VPS Hostinger (coleta somente leitura em 29/11/2026)
+
+| Item | Valor |
+|---|---|
+| Hostname | `srv2200656.hstgr.cloud` |
+| SO / kernel | Ubuntu 24.04.5 LTS, 6.8.0-151-generic |
+| CPU / RAM | 1 vCPU / 3,8 GiB (476 MiB em uso, 3,4 GiB disponíveis) |
+| Disco | 48 GB em `/`, 1,8 GB usados |
+| Swap | nenhuma |
+| Portas em escuta | 22, 80, 443 (públicas); 25 e 53 (somente loopback). 3306 e 6379 fechadas externamente |
+| Proxy | Traefik já responde em 80/443 (certificado padrão, 404 sem rota; HTTP redireciona para HTTPS) |
+| Firewall | `ufw` ativo |
+| Docker | instalado, mas o usuário `clyo` não tem acesso ao socket (`docker ps` negado); containers não inventariados |
+
+Pendências: lista de containers e redes do Traefik (exige acesso ao Docker ou sudo), regras do `ufw` e criação de swap. A decisão entre manter o Traefik ou usar Nginx fica para o NI2-1033.
+
 ## 11. Riscos
 
 | Sev. | Risco | Mitigação |
